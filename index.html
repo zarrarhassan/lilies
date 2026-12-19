@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030305">
+<meta name="description" content="A short generative flower animation, made from a quiet wish in different languages.">
+<title>Lilies</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030305}
+body{color:#f5e6ec;font-family:Arial,sans-serif;overscroll-behavior:none}
+main{position:relative;width:100%;height:100%;height:100svh;isolation:isolate;background:radial-gradient(ellipse at 50% 40%,#140b15 0%,#080609 48%,#030305 83%)}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#tools{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:5px;opacity:0;transition:opacity .75s;pointer-events:none;z-index:4;padding:4px;background:#09070bb0;border:1px solid #d2b5c322;backdrop-filter:blur(10px);border-radius:99px}
+main.finished #tools,main:focus-within #tools,main:hover.finished #tools{opacity:1;pointer-events:auto}
+button{background:transparent;color:#eac8d5cc;cursor:pointer;border:0;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+button:hover{background:#eac8d514;color:#fff}
+button:focus-visible,canvas:focus-visible{outline:2px solid #eac8d5;outline-offset:2px}
+button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#tools .divider{width:1px;height:20px;background:#c3a4b41b}
+#progress{position:absolute;bottom:0;left:0;width:100%;height:1px;background:#000;opacity:.65;transition:opacity .7s}
+#progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#2f1a2b,#f0a4c2)}
+main.finished #progress{opacity:0}
+@media(prefers-reduced-motion:reduce){#tools,#progress{transition:none}}
+</style>
+</head>
+<body>
+<main id="scene">
+<canvas id="art" tabindex="0" aria-label="A cinematic animation of lilies made of 187 multilingual versions of “I hope life is kind to you.” After the bloom, drag to rotate or pinch to zoom."></canvas>
+<div id="tools">
+<button id="replay" title="Replay" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3 6.2M4 6v6h6"/></svg></button>
+<div class="divider"></div>
+<button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div id="progress" aria-hidden="true"><span></span></div>
+</main>
+<script src="phrases.js?v=5"></script>
+<script src="art.js?v=6"></script>
+</body>
+</html>
